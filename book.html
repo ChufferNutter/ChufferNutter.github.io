@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book Moving Crates | Wirral Crate Co.</title>
+<meta name="description" content="Book moving crates on the Wirral. Choose a pack and dates, see the price straight away, and pay on delivery. Free cancellation before delivery.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://wirralcrateco.co.uk/book.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wirral Crate Co.">
+<meta property="og:title" content="Book Moving Crates | Wirral Crate Co.">
+<meta property="og:description" content="Book moving crates on the Wirral. Choose a pack and dates, see the price straight away, and pay on delivery. Free cancellation before delivery.">
+<meta property="og:url" content="https://wirralcrateco.co.uk/book.html">
+<meta property="og:image" content="https://wirralcrateco.co.uk/assets/og.png">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0E4D4F">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Inter:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="notice" data-until="2027-01-04">First hires from Monday 4 January 2027. Book now to reserve your crates.</div>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Wirral Crate Co. home"><svg viewBox="0 0 120 100" aria-hidden="true"><rect x="4" y="8" width="112" height="16" rx="4" fill="#D9961A"/><line x1="60" y1="10" x2="60" y2="22" stroke="#0E4D4F" stroke-width="3"/><polygon points="10,24 110,24 102,94 18,94" fill="#F5B82E"/><rect x="42" y="32" width="36" height="10" rx="5" fill="#0E4D4F"/><line x1="16" y1="58" x2="104" y2="58" stroke="#D9961A" stroke-width="4"/><line x1="18" y1="76" x2="102" y2="76" stroke="#D9961A" stroke-width="4"/></svg><span class="logo-text"><small>WIRRAL</small><strong>Crate Co.</strong></span></a>
+    <nav class="nav" aria-label="Main"><a href="/index.html">Home</a><a href="/index.html#prices">Prices</a><a href="/areas.html">Areas</a><a href="/faq.html">FAQ</a><a class="btn btn-small" href="/book.html">Book crates</a></nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap">
+  <div style="padding-top:36px">
+    <h1>Book your crates</h1>
+    <p class="section-intro">Choose your pack and dates to see the price and check availability. Nothing to pay until we deliver (cash or card), and you can cancel free of charge before then. Online bookings need at least 2 days' notice.</p>
+    <div id="offline-msg" class="status wait" style="font-size:16px;color:var(--ink);border-left:4px solid var(--yellow)" hidden></div>
+  </div>
+
+  <form id="book-form" class="book-grid" novalidate>
+    <div>
+      <fieldset>
+        <legend>1. Your crates</legend>
+        <div class="field" id="f-pack">
+          <span class="field-label" style="display:block;font-weight:600;margin-bottom:6px">Pack</span>
+          <div class="pack-options" id="packs" role="radiogroup" aria-label="Pack">
+            <noscript><p>Please turn on JavaScript to book online, or email <a href="mailto:hello@wirralcrateco.co.uk">hello@wirralcrateco.co.uk</a>.</p></noscript>
+          </div>
+          <div class="error" id="err-pack"></div>
+        </div>
+        <div class="row2">
+          <div class="field" id="f-weeks">
+            <label for="weeks">Hire length</label>
+            <select id="weeks" name="weeks"></select>
+          </div>
+          <div class="field" id="f-start">
+            <label for="start">Delivery date</label>
+            <input type="date" id="start" name="start" required>
+            <div class="error" id="err-start"></div>
+          </div>
+        </div>
+        <p class="small" id="inline-price" aria-live="polite"></p>
+        <div class="row2">
+          <div class="field" id="f-dropSlot">
+            <span class="field-label" style="display:block;font-weight:600;margin-bottom:6px">Drop-off time <span class="hint" id="drop-date-hint"></span></span>
+            <div class="slot-options" id="drop-slots" role="radiogroup" aria-label="Drop-off time"></div>
+            <div class="error" id="err-dropSlot"></div>
+          </div>
+          <div class="field" id="f-pickSlot">
+            <span class="field-label" style="display:block;font-weight:600;margin-bottom:6px">Pick-up time <span class="hint" id="pick-date-hint"></span></span>
+            <div class="slot-options" id="pick-slots" role="radiogroup" aria-label="Pick-up time"></div>
+            <div class="error" id="err-pickSlot"></div>
+          </div>
+        </div>
+        <p class="small" style="margin:0">The evening before each visit, we'll message you a one-hour window within your slot.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>2. Your details</legend>
+        <div class="field" id="f-name"><label for="name">Full name</label><input id="name" name="name" autocomplete="name" required maxlength="80"><div class="error" id="err-name"></div></div>
+        <div class="row2">
+          <div class="field" id="f-email"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="120"><div class="error" id="err-email"></div></div>
+          <div class="field" id="f-phone"><label for="phone">Mobile or phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" required maxlength="30"><div class="error" id="err-phone"></div></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>3. Delivery address</legend>
+        <p class="small" style="margin-top:0">Where should we drop the crates off? This is usually your current home.</p>
+        <div class="field" id="f-address1"><label for="address1">Address</label><input id="address1" name="address1" autocomplete="address-line1" required maxlength="120"><div class="error" id="err-address1"></div></div>
+        <div class="field" id="f-address2"><label for="address2">Address line 2 <span class="hint">(optional)</span></label><input id="address2" name="address2" autocomplete="address-line2" maxlength="120"></div>
+        <div class="row2">
+          <div class="field" id="f-town"><label for="town">Town</label><input id="town" name="town" autocomplete="address-level2" required maxlength="60"><div class="error" id="err-town"></div></div>
+          <div class="field" id="f-postcode"><label for="postcode">Postcode</label><input id="postcode" name="postcode" autocomplete="postal-code" required maxlength="10" style="text-transform:uppercase"><div class="error" id="err-postcode"></div></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>4. Pick-up address</legend>
+        <p class="small" style="margin-top:0">Where should we pick the empty crates up from at the end of your hire?</p>
+        <div role="radiogroup" aria-label="Pick-up address">
+          <label class="check"><input type="radio" name="collDifferent" id="coll-same" value="no" checked> <span>Same as the delivery address</span></label>
+          <label class="check"><input type="radio" name="collDifferent" id="coll-diff" value="yes"> <span>A different address (for example, your new home)</span></label>
+        </div>
+        <div class="field" id="f-leaveAt" style="margin-top:10px">
+          <label for="leaveAt">If you're out at pick-up, where will you leave the crates? <span class="hint">(optional, e.g. front porch, side gate)</span></label>
+          <input id="leaveAt" name="leaveAt" maxlength="120" autocomplete="off">
+          <p class="small" style="margin:4px 0 0">Crates stay your responsibility until we've collected them.</p>
+        </div>
+        <div id="coll-fields" hidden>
+          <div class="field" id="f-collAddress1"><label for="collAddress1">Pick-up address</label><input id="collAddress1" name="collAddress1" autocomplete="off" maxlength="120"><div class="error" id="err-collAddress1"></div></div>
+          <div class="field" id="f-collAddress2"><label for="collAddress2">Address line 2 <span class="hint">(optional)</span></label><input id="collAddress2" name="collAddress2" autocomplete="off" maxlength="120"></div>
+          <div class="row2">
+            <div class="field" id="f-collTown"><label for="collTown">Town</label><input id="collTown" name="collTown" autocomplete="off" maxlength="60"><div class="error" id="err-collTown"></div></div>
+            <div class="field" id="f-collPostcode"><label for="collPostcode">Postcode</label><input id="collPostcode" name="collPostcode" autocomplete="off" maxlength="10" style="text-transform:uppercase"><div class="error" id="err-collPostcode"></div></div>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>5. Anything else</legend>
+        <div class="field" id="f-notes"><label for="notes">Notes for us <span class="hint">(optional: parking, access, best time to call)</span></label><textarea id="notes" name="notes" maxlength="600"></textarea></div>
+        <div class="row2">
+          <div class="field" id="f-howHeard"><label for="howHeard">How did you hear about us? <span class="hint">(optional)</span></label>
+            <select id="howHeard" name="howHeard">
+              <option value="">Choose one</option>
+              <option>Estate or letting agent</option>
+              <option>Facebook</option>
+              <option>Instagram</option>
+              <option>Google</option>
+              <option>Leaflet or flyer</option>
+              <option>Friend or family</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field" id="f-coupon"><label for="coupon">Discount code <span class="hint">(optional)</span></label><input id="coupon" name="coupon" maxlength="30" style="text-transform:uppercase" autocomplete="off"><div class="error" id="err-coupon"></div></div>
+        </div>
+        <input type="hidden" id="ref" name="ref">
+        <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="field" id="f-terms">
+          <label class="check" style="font-weight:400"><input type="checkbox" id="terms" name="terms" required> <span>I agree to the <a href="/terms.html" target="_blank" rel="noopener">hire terms</a> and understand I pay on delivery by cash or card.</span></label>
+          <div class="error" id="err-terms"></div>
+        </div>
+      </fieldset>
+
+      <div class="form-error" id="form-error" role="alert"></div>
+      <button class="btn" type="submit" id="submit">Book now, pay on delivery</button>
+      <p class="small" style="margin-top:10px">We'll email you a copy of your booking. See how we use your details in our <a href="/privacy.html">privacy notice</a>.</p>
+    </div>
+
+    <aside class="summary" aria-live="polite">
+      <h2>Your booking</h2>
+      <dl>
+        <dt>Pack</dt><dd id="s-pack">Choose a pack</dd>
+        <dt>Hire</dt><dd id="s-weeks">-</dd>
+        <dt>Drop-off</dt><dd id="s-start">Choose a date</dd>
+        <dt>Pick-up</dt><dd id="s-end">-</dd>
+      </dl>
+      <div class="total" id="s-total">-</div>
+      <p class="small" style="text-align:right;margin:0">Pay on delivery by cash or card. Drop-off and pick-up included.</p>
+      <div class="status" id="s-status"></div>
+    </aside>
+  </form>
+
+  <div id="done" class="done" hidden tabindex="-1">
+    <h2>Booking received</h2>
+    <p>Your reference is <strong id="d-ref"></strong>. Please keep it handy.</p>
+    <dl class="done-list" style="display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0 0 16px">
+      <dt>Pack</dt><dd id="d-pack" style="margin:0"></dd>
+      <dt>Drop-off</dt><dd id="d-start" style="margin:0"></dd>
+      <dt>Pick-up</dt><dd id="d-end" style="margin:0"></dd>
+      <dt>To pay on delivery (cash or card)</dt><dd id="d-total" style="margin:0"></dd>
+    </dl>
+    <p id="d-email"></p>
+    <p>The evening before each visit, we'll message you a one-hour window within your slot. Please reply to confirm. Need to change anything? Email <a href="mailto:hello@wirralcrateco.co.uk">hello@wirralcrateco.co.uk</a><span data-whatsapp-inline hidden> or <a data-whatsapp href="#">message us on WhatsApp</a></span> and quote your reference.</p>
+  </div>
+</div>
+<script src="/assets/config.js"></script>
+<script src="/assets/logic.js"></script>
+<script src="/assets/book.js"></script>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h2>Wirral Crate Co.</h2>
+        <p>Moving crate hire on the Wirral. We drop off sturdy plastic crates, you pack and move, and we collect them afterwards.</p>
+        <p><a href="mailto:hello@wirralcrateco.co.uk">hello@wirralcrateco.co.uk</a></p>
+        <p data-whatsapp-inline hidden><a data-whatsapp href="#">Message us on WhatsApp</a></p>
+      </div>
+      <div>
+        <h2>Hire</h2>
+        <ul>
+          <li><a href="/book.html">Book crates</a></li>
+          <li><a href="/#prices">Prices</a></li>
+          <li><a href="/areas.html">Areas we cover</a></li>
+          <li><a href="/faq.html">Questions</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>More</h2>
+        <ul>
+          <li><a href="https://www.facebook.com/wirralcrateco" rel="me">Facebook</a></li>
+          <li><a href="https://www.instagram.com/wirralcrateco" rel="me">Instagram</a></li>
+          <li><a href="/terms.html">Hire terms</a></li>
+          <li><a href="/privacy.html">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="copyright">© <span data-year>2026</span> Wirral Crate Co. Serving the Wirral, Merseyside.</p>
+  </div>
+</footer>
+<script src="/assets/common.js" defer></script>
+</body>
+</html>
