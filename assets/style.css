@@ -128,8 +128,10 @@ table.prices { border-collapse: collapse; width: 100%; min-width: 620px; font-si
 .map-link { display: block; max-width: 520px; margin: 0 0 16px; }
 .area-check { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; margin: 0 0 20px; max-width: 760px; }
 .area-check label { display: block; font-weight: 700; margin-bottom: 8px; }
-.area-check-row { display: flex; gap: 10px; }
-.area-check input { flex: 1; min-width: 0; max-width: 240px; font: inherit; padding: 10px 14px; border: 2px solid var(--line); border-radius: 10px; text-transform: uppercase; }
+.prose .area-check h2 { margin: 0 0 12px; font-size: 1.3rem; }
+.area-check-row { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; }
+.area-check-row > div { flex: 1 1 130px; min-width: 0; max-width: 240px; }
+.area-check input { width: 100%; font: inherit; padding: 10px 14px; border: 2px solid var(--line); border-radius: 10px; text-transform: uppercase; }
 .area-check input::placeholder { text-transform: none; }
 #pc-result { margin: 0; font-weight: 600; }
 #pc-result:not(:empty) { margin-top: 12px; }
