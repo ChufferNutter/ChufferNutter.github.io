@@ -288,6 +288,7 @@
 
   function showDone(res, email) {
     $('d-ref').textContent = res.ref;
+    if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'booking-made', title: 'Booking made', event: true });
     $('d-pack').textContent = res.pack + ' pack (' + res.crates + ' crates), ' + res.weeks + (res.weeks === 1 ? ' week' : ' weeks');
     $('d-start').textContent = WCC.formatDate(res.start) + ', ' + String(res.dropSlot).toLowerCase();
     $('d-end').textContent = WCC.formatDate(res.end) + ', ' + String(res.pickSlot).toLowerCase();
