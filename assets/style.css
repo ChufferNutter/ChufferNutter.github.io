@@ -122,6 +122,20 @@ table.prices { border-collapse: collapse; width: 100%; min-width: 620px; font-si
 .area-list p { margin: 0; color: var(--muted); }
 @media (max-width: 640px) { .area-list { grid-template-columns: 1fr; } }
 
+.map-box { margin: 0 0 36px; max-width: 760px; }
+.area-map, .map-link img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius); }
+.map-box figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+.map-link { display: block; max-width: 520px; margin: 0 0 16px; }
+.area-check { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; margin: 0 0 20px; max-width: 760px; }
+.area-check label { display: block; font-weight: 700; margin-bottom: 8px; }
+.area-check-row { display: flex; gap: 10px; }
+.area-check input { flex: 1; min-width: 0; max-width: 240px; font: inherit; padding: 10px 14px; border: 2px solid var(--line); border-radius: 10px; text-transform: uppercase; }
+.area-check input::placeholder { text-transform: none; }
+#pc-result { margin: 0; font-weight: 600; }
+#pc-result:not(:empty) { margin-top: 12px; }
+#pc-result.good { color: var(--ok); }
+#pc-result.bad { color: var(--bad); }
+
 /* faq */
 .faq details { background: var(--white); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 10px; }
 .faq summary { cursor: pointer; padding: 16px 18px; font-weight: 700; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
@@ -137,7 +151,7 @@ table.prices { border-collapse: collapse; width: 100%; min-width: 620px; font-si
 .cta-band p { color: var(--mint); }
 
 /* prose pages */
-.prose { padding: 48px 0 64px; }
+.prose { padding-top: 48px; padding-bottom: 64px; }
 .prose h2 { margin-top: 1.6em; font-size: 1.45rem; }
 .prose ul, .prose ol { padding-left: 1.3em; }
 .prose li { margin-bottom: .4em; }
