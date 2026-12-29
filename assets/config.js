@@ -8,5 +8,7 @@
  */
 window.WCC_CONFIG = {
   APPS_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbzqaB7js0A5FqQ55Jgbduk3MZuT15nLEoHGFSn965cidJJ-w5zWy_F5JCS3EwA_TGld/exec',
-  WHATSAPP_NUMBER: ''
+  WHATSAPP_NUMBER: '',
+  // GoatCounter account name. Empty means visits aren't counted.
+  GOATCOUNTER_CODE: 'wirralcrateco'
 };
