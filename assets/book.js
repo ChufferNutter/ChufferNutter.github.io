@@ -271,8 +271,20 @@
     if (['pack', 'weeks', 'start', 'dropSlot', 'pickSlot'].indexOf(e.target.name) >= 0) refresh();
     if (e.target.id === 'coupon') refresh();
     if (e.target.name === 'collDifferent') { $('coll-fields').hidden = !$('coll-diff').checked; postcodesChanged(); }
+    if (['collDifferent', 'moving', 'newHome', 'noPost'].indexOf(e.target.name) >= 0) showMove();
   });
   $('coupon').addEventListener('input', function () { clearTimeout(quoteTimer); quoteTimer = setTimeout(refresh, 600); });
+
+  /* ---------- moving home (for the welcome card) ---------- */
+  function showMove() {
+    var diff = $('coll-diff').checked;
+    $('move-fields').hidden = !$('moving-yes').checked;
+    $('new-home-fields').hidden = $('noPost').checked;
+    $('new-home-choice').hidden = !diff;
+    if (!diff) $('new-other').checked = true;
+    $('new-address').hidden = $('new-pickup').checked;
+  }
+  showMove();
 
   /* ---------- errors ---------- */
   function escapeHtml(s) {
@@ -300,6 +312,8 @@
       address1: $('address1').value, address2: $('address2').value, town: $('town').value, postcode: $('postcode').value,
       collDifferent: $('coll-diff').checked,
       collAddress1: $('collAddress1').value, collAddress2: $('collAddress2').value, collTown: $('collTown').value, collPostcode: $('collPostcode').value,
+      moving: chosen('moving'), newHome: chosen('newHome'), noPost: $('noPost').checked,
+      newAddress1: $('newAddress1').value, newAddress2: $('newAddress2').value, newTown: $('newTown').value, newPostcode: $('newPostcode').value,
       expectedFee: currentFee(),
       notes: $('notes').value, howHeard: $('howHeard').value, ref: $('ref').value,
       website: $('website').value, terms: $('terms').checked, startEarly: $('startEarly').checked

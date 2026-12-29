@@ -297,6 +297,24 @@ var WCC = (function () {
       errors[c.collDifferent ? 'collPostcode' : 'postcode'] = 'We\'re not taking moves within Liverpool right now. One end of your move needs to be on the Wirral.';
     }
 
+    // Welcome card: only for people who say they're moving home. Answering is optional.
+    c.moving = input.moving === 'yes' ? 'Yes' : (input.moving === 'no' ? 'No' : '');
+    c.noPost = c.moving === 'Yes' && (input.noPost === true || input.noPost === 'yes');
+    c.newAddress1 = c.newAddress2 = c.newTown = c.newPostcode = '';
+    if (c.moving === 'Yes' && !c.noPost) {
+      if (input.newHome === 'pickup' && c.collDifferent) {
+        c.newAddress1 = c.collAddress1; c.newAddress2 = c.collAddress2; c.newTown = c.collTown; c.newPostcode = c.collPostcode || '';
+      } else {
+        var n1 = clean(input.newAddress1, 120), n2 = clean(input.newAddress2, 120), nt = clean(input.newTown, 60), np = clean(input.newPostcode, 10);
+        if (n1 || n2 || nt || np) { // blank is fine: they just won't get a card
+          c.newAddress1 = n1; c.newAddress2 = n2; c.newTown = nt; c.newPostcode = normalisePostcode(np) || '';
+          if (n1.length < 3) errors.newAddress1 = 'Please enter your new address, or leave all of it blank.';
+          if (nt.length < 2) errors.newTown = 'Please enter the town.';
+          if (!c.newPostcode) errors.newPostcode = 'Please enter a valid UK postcode.';
+        }
+      }
+    }
+
     if (input.terms !== true && input.terms !== 'yes') errors.terms = 'Please confirm you agree to the hire terms.';
     c.coupon = c.coupon.toUpperCase().replace(/\s/g, '');
     return { ok: Object.keys(errors).length === 0, errors: errors, clean: c };

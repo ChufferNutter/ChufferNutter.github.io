@@ -122,8 +122,37 @@
         </div>
       </fieldset>
 
+      <fieldset id="move-set">
+        <legend>5. Your move</legend>
+        <div id="f-moving" style="margin-bottom:16px">
+          <span class="field-label" id="moving-label" style="display:block;font-weight:600;margin-bottom:6px">Are you moving home? <span class="hint">(optional)</span></span>
+          <div role="radiogroup" aria-labelledby="moving-label">
+            <label class="check"><input type="radio" name="moving" id="moving-yes" value="yes"> <span>Yes, I'm moving home</span></label>
+            <label class="check"><input type="radio" name="moving" id="moving-no" value="no"> <span>No, I need the crates for something else</span></label>
+          </div>
+        </div>
+        <div id="move-fields" hidden>
+          <p class="small" style="margin-top:0">We'd like to post a welcome card to your new home about a week after we collect the crates. It also asks for a review and includes a discount code to pass on to a friend.</p>
+          <div id="new-home-fields">
+            <div role="radiogroup" aria-label="Your new address" id="new-home-choice" hidden>
+              <label class="check"><input type="radio" name="newHome" id="new-pickup" value="pickup"> <span>My new home is the pick-up address above</span></label>
+              <label class="check"><input type="radio" name="newHome" id="new-other" value="other" checked> <span>My new home is somewhere else</span></label>
+            </div>
+            <div id="new-address">
+              <div class="field" id="f-newAddress1"><label for="newAddress1">New home address <span class="hint">(optional)</span></label><input id="newAddress1" name="newAddress1" autocomplete="off" maxlength="120"><div class="error" id="err-newAddress1"></div></div>
+              <div class="field" id="f-newAddress2"><label for="newAddress2">Address line 2 <span class="hint">(optional)</span></label><input id="newAddress2" name="newAddress2" autocomplete="off" maxlength="120"></div>
+              <div class="row2">
+                <div class="field" id="f-newTown"><label for="newTown">Town</label><input id="newTown" name="newTown" autocomplete="off" maxlength="60"><div class="error" id="err-newTown"></div></div>
+                <div class="field" id="f-newPostcode"><label for="newPostcode">Postcode</label><input id="newPostcode" name="newPostcode" autocomplete="off" maxlength="10" style="text-transform:uppercase"><div class="error" id="err-newPostcode"></div></div>
+              </div>
+            </div>
+          </div>
+          <label class="check" style="font-weight:400"><input type="checkbox" id="noPost" name="noPost"> <span>No thanks, please don't send me a card.</span></label>
+        </div>
+      </fieldset>
+
       <fieldset>
-        <legend>5. Anything else</legend>
+        <legend>6. Anything else</legend>
         <div class="field" id="f-notes"><label for="notes">Notes for us <span class="hint">(optional: parking, access, best time to call)</span></label><textarea id="notes" name="notes" maxlength="600"></textarea></div>
         <div class="row2">
           <div class="field" id="f-howHeard"><label for="howHeard">How did you hear about us? <span class="hint">(optional)</span></label>
