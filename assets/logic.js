@@ -19,6 +19,9 @@ var WCC = (function () {
 
   // Wirral postcode districts we serve (can be overridden from the Sheet's Settings tab).
   var DEFAULT_DISTRICTS = ['CH41', 'CH42', 'CH43', 'CH44', 'CH45', 'CH46', 'CH47', 'CH48', 'CH49', 'CH60', 'CH61', 'CH62', 'CH63', 'CH64'];
+  // Liverpool postcode districts we serve for an extra fee per trip (one trip = one drop-off or one pick-up).
+  var LIVERPOOL_DISTRICTS = ['L1', 'L2', 'L3', 'L4', 'L5', 'L6', 'L7', 'L8', 'L9', 'L10', 'L11', 'L12', 'L13', 'L14', 'L15', 'L16', 'L17', 'L18', 'L19'];
+  var LIVERPOOL_FEE = 20;
   var CONTACT_EMAIL = 'hello@wirralcrateco.co.uk';
   var WEEKDAYS = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
 
@@ -96,6 +99,23 @@ var WCC = (function () {
     var n = normalisePostcode(pc);
     if (!n) return false;
     return (districts || DEFAULT_DISTRICTS).indexOf(n.split(' ')[0]) >= 0;
+  }
+
+  function district(pc) { var n = normalisePostcode(pc); return n ? n.split(' ')[0] : ''; }
+
+  // 'wirral', 'liverpool', 'outside', or '' if it isn't a full postcode yet.
+  function zone(pc, districts) {
+    var d = district(pc);
+    if (!d) return '';
+    if ((districts || DEFAULT_DISTRICTS).indexOf(d) >= 0) return 'wirral';
+    return LIVERPOOL_DISTRICTS.indexOf(d) >= 0 ? 'liverpool' : 'outside';
+  }
+
+  // Extra charge for Liverpool trips. Discount codes don't reduce it.
+  // Leave collPostcode empty when crates are picked up from the delivery address.
+  function liverpoolFee(postcode, collPostcode, districts) {
+    var trips = [postcode, collPostcode || postcode].filter(function (pc) { return zone(pc, districts) === 'liverpool'; }).length;
+    return trips * LIVERPOOL_FEE;
   }
 
   /* ---------- time slots ---------- */
@@ -239,7 +259,10 @@ var WCC = (function () {
 
   function clean(v, max) { return String(v === undefined || v === null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, max); }
 
-  function validateCustomer(input, districts) {
+  var OUTSIDE = 'Sorry, we don\'t cover this postcode yet. We cover the Wirral (CH41 to CH49, CH60 to CH64) and Liverpool L1 to L19.';
+
+  // opts.liverpoolOnly === false turns off moves where both ends are in Liverpool.
+  function validateCustomer(input, districts, opts) {
     var c = {}, errors = {};
     Object.keys(LIMITS).forEach(function (k) { c[k] = clean(input[k], LIMITS[k]); });
     ['collAddress1', 'collAddress2', 'collTown'].forEach(function (k) { c[k] = clean(input[k], 120); });
@@ -255,7 +278,7 @@ var WCC = (function () {
 
     c.postcode = normalisePostcode(input.postcode);
     if (!c.postcode) errors.postcode = 'Please enter a valid UK postcode.';
-    else if (!inServiceArea(c.postcode, districts)) errors.postcode = 'Sorry, we only cover Wirral postcodes at the moment. Email us and we\'ll see what we can do.';
+    else if (zone(c.postcode, districts) === 'outside') errors.postcode = OUTSIDE;
 
     c.collDifferent = input.collDifferent === true || input.collDifferent === 'yes';
     if (c.collDifferent) {
@@ -263,10 +286,15 @@ var WCC = (function () {
       if (c.collAddress1.length < 3) errors.collAddress1 = 'Please enter the pick-up address.';
       if (c.collTown.length < 2) errors.collTown = 'Please enter the town.';
       if (!c.collPostcode) errors.collPostcode = 'Please enter a valid UK postcode.';
-      else if (!inServiceArea(c.collPostcode, districts)) errors.collPostcode = 'Sorry, we can only pick up from Wirral postcodes. Email us if you\'re moving off the Wirral.';
+      else if (zone(c.collPostcode, districts) === 'outside') errors.collPostcode = OUTSIDE;
     } else {
       c.collAddress1 = c.collAddress2 = c.collTown = '';
       c.collPostcode = '';
+    }
+
+    if (opts && opts.liverpoolOnly === false && zone(c.postcode, districts) === 'liverpool' &&
+        zone(c.collPostcode || c.postcode, districts) === 'liverpool') {
+      errors[c.collDifferent ? 'collPostcode' : 'postcode'] = 'We\'re not taking moves within Liverpool right now. One end of your move needs to be on the Wirral.';
     }
 
     if (input.terms !== true && input.terms !== 'yes') errors.terms = 'Please confirm you agree to the hire terms.';
@@ -294,6 +322,7 @@ var WCC = (function () {
     price: price, discounted: discounted, formatGBP: formatGBP,
     parseDate: parseDate, addDays: addDays, collectionDate: collectionDate, formatDate: formatDate, toISO: toISO,
     parseWeekdays: parseWeekdays, normalisePostcode: normalisePostcode, inServiceArea: inServiceArea,
+    LIVERPOOL_DISTRICTS: LIVERPOOL_DISTRICTS, LIVERPOOL_FEE: LIVERPOOL_FEE, district: district, zone: zone, liverpoolFee: liverpoolFee,
     SLOTS: SLOTS, SLOT_ORDER: SLOT_ORDER, slotText: slotText, parseSlot: parseSlot, parseSlotList: parseSlotList, slotsForDate: slotsForDate,
     checkAvailability: checkAvailability, validateCustomer: validateCustomer, sheetSafe: sheetSafe, intlPhone: intlPhone
   };
