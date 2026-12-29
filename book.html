@@ -143,12 +143,17 @@
         <input type="hidden" id="ref" name="ref">
         <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
         <div class="field" id="f-terms">
-          <label class="check" style="font-weight:400"><input type="checkbox" id="terms" name="terms" required> <span>I agree to the <a href="/terms.html" target="_blank" rel="noopener">hire terms</a> and understand I pay on delivery by cash or card.</span></label>
+          <label class="check" style="font-weight:400"><input type="checkbox" id="terms" name="terms" required> <span>I agree to the <a href="/terms.html" target="_blank" rel="noopener">hire terms</a> and understand I pay on delivery.</span></label>
           <div class="error" id="err-terms"></div>
+        </div>
+        <div class="field" id="f-startEarly" hidden>
+          <label class="check" style="font-weight:400"><input type="checkbox" id="startEarly" name="startEarly"> <span>Please start my hire on the date I've chosen, within my 14-day cancellation period. I understand that if I cancel after delivery, I'll pay for the hire I've had up to then. I also understand that I lose my right to cancel once the hire is complete.</span></label>
+          <div class="error" id="err-startEarly"></div>
         </div>
       </fieldset>
 
       <p id="final-total" style="font-weight:700;margin:0 0 12px"></p>
+      <p class="small">You can cancel within 14 days of booking, and free of charge any time before we deliver. See <a href="/terms.html#cancelling" target="_blank" rel="noopener">how to cancel</a> in our hire terms.</p>
       <div class="form-error" id="form-error" role="alert"></div>
       <button class="btn" type="submit" id="submit">Book now, pay on delivery</button>
       <p class="small" style="margin-top:10px">We'll email you a copy of your booking. See how we use your details in our <a href="/privacy.html">privacy notice</a>.</p>
@@ -164,7 +169,8 @@
         <dt id="s-fee-label" hidden>Liverpool fee</dt><dd id="s-fee" hidden></dd>
       </dl>
       <div class="total" id="s-total">-</div>
-      <p class="small" style="text-align:right;margin:0">Pay on delivery by cash or card. Drop-off and pick-up included.</p>
+      <p class="small" style="margin:0 0 8px">Pay on delivery by cash, card, Apple Pay or Google Pay. Delivery and collection on the Wirral are included. Any Liverpool fee is shown in your total.</p>
+      <p class="small" style="margin:0">There's nothing extra to pay if all the crates come back in good condition. We charge £30 for each crate that isn't returned and £15 for each one damaged beyond normal wear and tear.</p>
       <div class="status" id="s-status"></div>
     </aside>
   </form>

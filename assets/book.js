@@ -175,6 +175,17 @@
     $(id).addEventListener('change', function () { postcodesChanged(); checkArea(id, id === 'postcode' ? 'drop-off' : 'pick-up'); });
   });
 
+  /* Hires starting inside the 14-day cancellation period need the customer's express request. */
+  function needsEarlyStart(start) {
+    return !!WCC.parseDate(start) && start <= WCC.addDays(state.today, 14);
+  }
+  function showEarlyStart() {
+    var need = needsEarlyStart(startInput.value);
+    $('f-startEarly').hidden = !need;
+    $('startEarly').required = need;
+    if (!need) { $('startEarly').checked = false; setFieldError('startEarly', ''); }
+  }
+
   var quoteTimer = null;
   function refresh() {
     var c = current();
@@ -195,6 +206,7 @@
 
     state.quote = null;
     showTotal();
+    showEarlyStart();
     clearTimeout(quoteTimer);
     setFieldError('start', '');
     if (c.start !== state.lastStart || c.weeks !== state.lastWeeks) {
@@ -290,7 +302,7 @@
       collAddress1: $('collAddress1').value, collAddress2: $('collAddress2').value, collTown: $('collTown').value, collPostcode: $('collPostcode').value,
       expectedFee: currentFee(),
       notes: $('notes').value, howHeard: $('howHeard').value, ref: $('ref').value,
-      website: $('website').value, terms: $('terms').checked
+      website: $('website').value, terms: $('terms').checked, startEarly: $('startEarly').checked
     };
   }
 
@@ -309,6 +321,8 @@
     Object.keys(v.errors).forEach(function (k) { errors[k] = v.errors[k]; });
     if (WCC.parseDate(data.start) && noticeProblem(data.start)) errors.start = noticeProblem(data.start);
     else if (state.quote && !state.quote.ok && state.quote.field === 'start') errors.start = state.quote.message;
+
+    if (needsEarlyStart(data.start) && !data.startEarly) errors.startEarly = 'Please tick this so we can deliver on your chosen date, or choose a later date.';
 
     var keys = Object.keys(errors);
     if (keys.length) {
